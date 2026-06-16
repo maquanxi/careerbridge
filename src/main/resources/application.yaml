@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: Career Bridge
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/career_bridge_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  ai:
+    model:
+      chat: ${SPRING_AI_CHAT_MODEL:none}
+      embedding: ${SPRING_AI_EMBEDDING_MODEL:none}
+      image: ${SPRING_AI_IMAGE_MODEL:none}
+    zhipuai:
+      api-key: ${ZHIPUAI_API_KEY:}
+      chat:
+        options:
+          model: ${ZHIPUAI_MODEL:glm-4-flash}
+          temperature: 0.7
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.example.carrerbriage.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+server:
+  port: 8081
+  servlet:
+    context-path: /career
+
+aliyun:
+  verify-code:
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+    endpoint: dypnsapi.aliyuncs.com
+    template-code: ${ALIYUN_VERIFY_TEMPLATE_CODE:100001}
+    sign-name: "${ALIYUN_VERIFY_SIGN_NAME:\u4E91\u6E1A\u79D1\u6280\u9A8C\u8BC1\u5E73\u53F0}"
+    template-param: '{"code":"##code##","min":"5"}'
